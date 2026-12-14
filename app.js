@@ -4,11 +4,11 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const menu = $("#menu");
 const toggle = $(".toggle");
 const header = $("header");
-const hero = $(".hero");
+
 function closeNav() {
   menu.classList.remove("open");
   toggle.setAttribute("aria-expanded", "false");
-  $$("details[open]").forEach((item) => (item.open = false));
+  $$("#menu details[open]").forEach((item) => (item.open = false));
 }
 toggle.addEventListener("click", () => {
   if (menu.classList.contains("open")) return closeNav();
@@ -19,14 +19,14 @@ document.addEventListener("click", (e) => {
   if (e.target.closest(".toggle")) return;
   if (!menu.contains(e.target) || e.target.closest("a")) closeNav();
   else
-    $$("details[open]").forEach((item) => {
+    $$("#menu details[open]").forEach((item) => {
       if (!item.contains(e.target)) item.open = false;
     });
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !modal.open) {
     if (menu.classList.contains("open")) toggle.focus();
-    else $("details[open] summary")?.focus();
+    else $("#menu details[open] summary")?.focus();
     closeNav();
   }
 });
@@ -37,17 +37,14 @@ function scrollEffects() {
   scheduled = true;
   requestAnimationFrame(() => {
     header.classList.toggle("scrolled", scrollY > 8);
-    hero.style.setProperty(
-      "--shift",
-      reduced.matches || innerWidth <= 720 ? "0px" : Math.min(scrollY, hero.offsetHeight) * 0.095 + "px",
-    );
+
     scheduled = false;
   });
 }
 scrollEffects();
 addEventListener("scroll", scrollEffects, { passive: true });
 addEventListener("resize", scrollEffects);
-reduced.addEventListener("change", scrollEffects);
+
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -85,6 +82,7 @@ const pages = {
   es: "visas/ispaniya",
   cn: "visas/kitaj",
   pt: "visas/portugaliya",
+  hu: "visas/vengriya",
   "res-il": "grazhdanstvo-izrailya",
   "res-gr": "vnzh-grecii",
   "res-es": "vnzh-ispaniya",
@@ -145,7 +143,7 @@ $$("[data-country]").forEach((button) => {
       card.querySelector("img"),
       "Получить консультацию",
       "#consult",
-      "Подробнее",
+      pages[code] ? "Подробнее" : "Все направления",
       "https://hot-visa.ru/" + (pages[code] || "visas"),
     );
     $("dialog .cta").onclick = () => selectService(title);
@@ -168,6 +166,7 @@ function changeReview(index) {
       { duration: 350, easing: "ease-out" },
     );
 }
+$(".previous").onclick = () => changeReview(current - 1);
 $(".next").onclick = () => changeReview(current + 1);
 dots.forEach((el, i) => (el.onclick = () => changeReview(i)));
 let start;
