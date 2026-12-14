@@ -4,6 +4,20 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const menu = $("#menu");
 const toggle = $(".toggle");
 const header = $("header");
+const mobileActions = $(".mobile-actions");
+const backTop = $(".back-top");
+const contactToggle = $(".contact-toggle");
+const quickContacts = $("#quick-contacts");
+
+function setContactsOpen(open) {
+  quickContacts.hidden = !open;
+  contactToggle.setAttribute("aria-expanded", String(open));
+  contactToggle.setAttribute("aria-label", open ? "Закрыть контакты" : "Связаться с нами");
+}
+contactToggle.addEventListener("click", () => setContactsOpen(quickContacts.hidden));
+mobileActions.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !mobileActions.contains(event.relatedTarget)) setContactsOpen(false);
+});
 
 function closeNav() {
   menu.classList.remove("open");
@@ -16,6 +30,7 @@ toggle.addEventListener("click", () => {
   menu.classList.add("open");
 });
 document.addEventListener("click", (e) => {
+  if (!quickContacts.hidden && !contactToggle.contains(e.target)) setContactsOpen(false);
   if (e.target.closest(".toggle")) return;
   if (!menu.contains(e.target) || e.target.closest("a")) closeNav();
   else
@@ -24,6 +39,11 @@ document.addEventListener("click", (e) => {
     });
 });
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !quickContacts.hidden) {
+    setContactsOpen(false);
+    contactToggle.focus();
+    return;
+  }
   if (e.key === "Escape" && !modal.open) {
     if (menu.classList.contains("open")) toggle.focus();
     else $("#menu details[open] summary")?.focus();
@@ -31,12 +51,14 @@ document.addEventListener("keydown", (e) => {
   }
 });
 matchMedia("(max-width:990px)").addEventListener("change", closeNav);
+matchMedia("(max-width:720px)").addEventListener("change", () => setContactsOpen(false));
 let scheduled = false;
 function scrollEffects() {
   if (scheduled) return;
   scheduled = true;
   requestAnimationFrame(() => {
     header.classList.toggle("scrolled", scrollY > 8);
+    backTop.hidden = scrollY < 300;
 
     scheduled = false;
   });
