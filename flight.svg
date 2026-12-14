@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" fill="none">
+  <style>
+    .jet{offset-path:path("M-20 248 C120 250 286 55 412 74 C507 89 403 164 411 92 C420 29 600 14 727 76 S857 125 975 34");offset-distance:70%;offset-rotate:auto;animation:fly 19s linear -11s infinite}
+    .trail{animation:dash 24s linear infinite}
+    .grid{transform-origin:640px 192px;animation:spin 41s ease-in-out infinite alternate}
+    .waves{animation:swell 21s ease-in-out infinite alternate}
+    @keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+    @keyframes dash{to{stroke-dashoffset:-336}}
+    @keyframes spin{from{transform:rotate(-32deg)}to{transform:rotate(19deg)}}
+    @keyframes swell{from{transform:translate(-44px,-10px)}to{transform:translate(48px,17px)}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <defs>
+    <path id="wave" d="M-90 320Q50 195 191 238 T414 219 C617 80 743 310 1010 87"/>
+    <linearGradient id="ink" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#37aab2"/><stop offset="1" stop-color="#37aab2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#ink)" stroke-width="1.5" opacity=".35">
+    <g class="grid">
+      <circle cx="640" cy="192" r="177"/><ellipse cx="640" cy="192" rx="127" ry="177"/><ellipse cx="640" cy="192" rx="54" ry="177"/>
+      <path d="M463 192h354M488 101Q640 142 792 101M488 283Q640 242 792 283M537 336Q640 314 743 336M537 48Q640 70 743 48"/>
+    </g>
+    <g class="waves">
+      <use href="#wave"/><use href="#wave" y="12"/><use href="#wave" y="24"/><use href="#wave" y="36"/>
+      <use href="#wave" y="48"/><use href="#wave" y="60"/><use href="#wave" y="72"/><use href="#wave" y="84"/>
+      <use href="#wave" y="96"/><use href="#wave" y="108"/><use href="#wave" y="120"/><use href="#wave" y="132"/>
+    </g>
+  </g>
+  <path class="trail" d="M-20 248 C120 250 286 55 412 74 C507 89 403 164 411 92 C420 29 600 14 727 76 S857 125 975 34" stroke="#269ea9" stroke-width="3" stroke-dasharray="7 9" stroke-linecap="round" opacity=".69"/>
+  <g class="jet">
+    <path fill="#209daa" d="M31 0Q29 -5 18 -5H7L-11 -30H-18L-9 -5H-24L-31 -13H-36L-32 0L-36 13H-31L-24 5H-9L-18 30H-11L7 5H18Q29 5 31 0"/>
+  </g>
+</svg>
