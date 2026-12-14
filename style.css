@@ -2548,7 +2548,6 @@ footer {
   padding-block: 2rem;
 }
 #popular > h2,
-#services > h2,
 .why > h2,
 #residence > h2,
 #apec > h2,
@@ -2691,9 +2690,6 @@ form h2 {
   }
   .ratings .rating {
     padding-block: 1rem;
-  }
-  .pills:not(.regions) a {
-    min-height: 4rem;
   }
   .split .photo,
   .apec-layout .photo {
