@@ -240,3 +240,26 @@ $("form").addEventListener("submit", (e) => {
   );
   $("dialog .cta").onclick = null;
 });
+
+const copyStatus = $(".copy-status");
+let statusTimeout;
+$$("#requisites dd span").slice(0, 5).forEach((value) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "copy-field";
+  button.title = "Скопировать " + value.closest("div").querySelector("dt").textContent;
+  button.setAttribute("aria-label", button.title);
+  button.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>';
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(value.textContent);
+      copyStatus.textContent = "Скопировано";
+    } catch {
+      window.getSelection().selectAllChildren(value);
+      copyStatus.textContent = "Скопируйте выделенный текст";
+    }
+    clearTimeout(statusTimeout);
+    statusTimeout = setTimeout(() => { copyStatus.textContent = ""; }, 2200);
+  };
+  value.after(button);
+});
