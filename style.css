@@ -79,7 +79,7 @@
 }
 :root {
   font-size: clamp(14px, 1.381215vw, 20px);
-  --red: #f00022;
+  --accent: #1557a2;
   --ink: #080e1d;
   --bg: #f6f7fd;
   --line: #e0e2eb;
@@ -308,7 +308,7 @@ nav details a {
   width: max-content;
   max-width: 100%;
   gap: 0.78rem;
-  background: linear-gradient(110deg, #ef0025, #fb0022 60%, #e40020);
+  background: linear-gradient(108deg, #1765bc, #104990);
   padding: 0 1.5rem;
   height: 2.08rem;
   position: relative;
@@ -358,7 +358,7 @@ nav details a {
   gap: 0.8rem;
 }
 .checks .icon {
-  color: var(--red);
+  color: var(--accent);
   width: 1.49rem;
   height: 1.27rem;
   stroke-width: 4.4;
@@ -416,7 +416,7 @@ ol li {
 ol li:before {
   counter-increment: step;
   content: counter(step);
-  color: var(--red);
+  color: var(--accent);
   font-weight: 800;
   flex: none;
 }
@@ -472,7 +472,7 @@ aside h3 {
 .stats .icon,
 .numbers .icon {
   grid-row: span 2;
-  color: var(--red);
+  color: var(--accent);
   width: 1.92rem;
   height: 1.83rem;
 }
@@ -680,7 +680,7 @@ aside h3 {
 .pills .icon,
 .features .icon,
 .office .icon {
-  color: var(--red);
+  color: var(--accent);
 }
 .pills .icon {
   width: 2.07rem;
@@ -756,7 +756,7 @@ aside h3 {
   line-height: 1;
 }
 .badges span:first-child {
-  color: #f2001b;
+  color: var(--accent);
   font-size: 0.84rem;
   padding-block: 0.28rem;
 }
@@ -883,7 +883,7 @@ aside h3 {
   color: var(--ink);
 }
 .split .badges span:first-child .icon {
-  color: var(--red);
+  color: var(--accent);
 }
 #residence .photo {
   height: 7.25rem;
@@ -958,7 +958,7 @@ aside h3 {
   color: var(--ink);
 }
 .apec-layout .badges .icon {
-  color: var(--red);
+  color: var(--accent);
 }
 .tabline {
   display: grid;
@@ -981,7 +981,7 @@ aside h3 {
   border-radius: 0.76rem;
 }
 .tabs [aria-pressed="true"] {
-  background: var(--red);
+  background: var(--accent);
   color: white;
 }
 .destinations .destination {
@@ -1001,7 +1001,7 @@ aside h3 {
 }
 .destinations .right {
   margin-left: auto;
-  color: var(--red);
+  color: var(--accent);
   stroke-width: 3;
 }
 #about {
@@ -1265,7 +1265,7 @@ aside h3 {
   border-radius: 50%;
 }
 .dots [aria-pressed="true"]:before {
-  background: var(--red);
+  background: var(--accent);
 }
 #requisites {
   display: grid;
@@ -1286,7 +1286,7 @@ aside h3 {
   margin: 0;
 }
 #requisites .icon {
-  color: var(--red);
+  color: var(--accent);
   flex: none;
 }
 #requisites dl {
@@ -1402,7 +1402,7 @@ select:invalid {
   flex: none;
   width: 1.08rem;
   height: 1.08rem;
-  accent-color: var(--red);
+  accent-color: var(--accent);
   cursor: pointer;
   margin: 0;
 }
@@ -1553,15 +1553,15 @@ html:has(dialog[open]) {
   footer a:not(.logo):hover,
   .dismiss:hover,
   .more:hover {
-    color: var(--red);
+    color: var(--accent);
   }
   nav details a:hover {
-    background: #fff1f4;
+    background: #e7f2ff;
   }
   .cta:hover,
   .tel:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0.38rem 0.83rem #ec022531;
+    box-shadow: 0 0.38rem 0.83rem #144d9938;
   }
   .cta:hover:after {
     animation: gleam 0.75s ease;
@@ -1598,7 +1598,7 @@ html:has(dialog[open]) {
   .next:hover,
   .destination:hover,
   .visa:hover h3 {
-    color: var(--red);
+    color: var(--accent);
   }
 }
 .cta:active,
@@ -2885,7 +2885,7 @@ form h2 {
 }
 
 /* Палитра побережья и навигация */
-:root { --ink:#0b2341; --red:#e80a30; --bg:#f2f7fb; --shadow:0 .3rem 1rem #0b345110; }
+:root { --ink:#0b2341; --accent:#1557a2; --bg:#f2f7fb; --shadow:0 .3rem 1rem #0b345110; }
 header { background:#fffffffa; }
 header .wrap { justify-content:space-between; gap:.6rem; }
 header nav { gap:1rem; font-size:.81rem; white-space:nowrap; }
@@ -2906,7 +2906,7 @@ nav details a { font-weight:600; line-height:1.18; }
   nav details div { max-height:calc(100dvh - 5rem); overflow:auto; }
   .visas-menu[open] div { display:grid; grid-template-columns:1fr 1fr; width:31rem; left:-6rem; }
   .visas-menu a:nth-child(-n+4){background:#eaf5fd; color:#16476e}
-  .visas-menu a:hover { background:#fff0ef; }
+  .visas-menu a:hover { background:#e7f2ff; }
 }
 @media(max-width:990px){
   header .networks { margin-left:auto; }
@@ -2934,13 +2934,13 @@ main .ratings h2 {font-size:1.07rem;margin:0;font-weight:600}
 .score strong {display:flex;align-items:center;gap:.24rem;font-size:.98rem;margin-left:.28rem}
 .score .star {color:#ffb222;fill:currentColor;width:1em;height:1em}
 .score .arrow {width:1em;transform:rotate(-45deg);color:#557087}
-.score:hover {color:var(--red)}
+.score:hover {color:var(--accent)}
 footer {background:#071f38;padding-block:2.3rem}
 footer .wrap {grid-template-columns:1.1fr 1.3fr 1fr .8fr 1.08fr;gap:1.4rem;}
 footer .networks {margin:.8rem 0}
-footer b {margin-bottom:.7rem;color:#8de9e2}
+footer b {margin-bottom:.7rem;color:#f4dbb8}
 footer a:not(.logo),footer p {color:#e0ebf4;margin:.34rem 0;line-height:1.32;font-size:.79rem}
-footer a:not(.logo):hover {color:#8de9e2}
+footer a:not(.logo):hover {color:#f4dbb8}
 footer .identity>a:last-child {font-size:.71rem}
 /* Сохраняем компоновку исходной главной. Все декорации находятся под контентом. */
 :root {--ink:#0c2542; --bg:#f5f9fc;--shadow:0 .2rem .8rem #203d5b15}
@@ -2953,7 +2953,7 @@ main {overflow:clip}
 }
 .hero aside,.hero .stats {background:#ffffffdc;box-shadow:0 5px 25px #0b416317;border:1px solid #ffffffcc}
 .hero .stats {background:#ffffffd9}
-.hero .check {color:#068589}
+.hero .check {color:var(--accent)}
 .hero aside::before {content:none}
 .hero .intro h1 {color:#0b2643}
 header .wrap {height:3.25rem}
@@ -3009,27 +3009,103 @@ nav details a[href*="drive.google"]{color:#145577;background:#eff7fc}
   header .wrap {gap:.24rem}
 }
 @media(max-width:370px){.score .arrow{display:none}.score{gap:.22rem}}
-/* Цвет, фотографии и воздушные маршруты */
+/* Светлая бумага, тёплый песок и синие чернила */
+:root {--sand:#f9f2e6;--sky:#e6f2ff;--bg:var(--sky);--shadow:0 .24rem 1rem #143e6916}
+main {
+  --sky-end:34rem;
+  background:linear-gradient(var(--sky) var(--sky-end),var(--sand) calc(var(--sky-end) + 18rem),
+    var(--sand) calc(100% - 44rem),var(--sky));
+}
+.hero {background:linear-gradient(#e3f2ff,#e6f5ff 60%,var(--sky))}
+.hero .check {color:var(--accent)}
+.hero .stats, .hero aside {background:#fffffff0}
+.cta {box-shadow:0 5px 14px #124b9026}
+aside li:before {background:#eaf3ff}
+.pills a,.score {background:#fff}
+footer {background:linear-gradient(125deg,#102f55,#092445 72%)}
 main>.wrap {isolation:isolate}
 :where(main>.wrap>section,#consult) {isolation:isolate;position:relative}
-:where(#popular,.why,#us,#residence,#apec,#directions,#about,#team,#reviews)::before {
-  content:"";position:absolute;inset:calc(var(--section-gap)*-.5) calc((100% - 100vw)/2);
-  z-index:-2;pointer-events:none;background:var(--paper,#f0f6fc);
+/* Растушёвка к общей подложке в пределах существующего отступа. */
+:where(.countries,#popular,.why,#us,#residence,#apec,#directions,#about,#team,#reviews)::before {
+  content:"";position:absolute;pointer-events:none;z-index:-2;
+  inset:calc(-1 * var(--section-gap)) calc((100% - 100vw)/2);
+  background:var(--paper);
+  --fade:min(32%,calc(2 * var(--section-gap)));
+  mask-image:linear-gradient(transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
 }
-#popular {--paper:linear-gradient(105deg,#eaf4ff,#d8f5f5)}
-.why {--paper:linear-gradient(118deg,#fffaf4,#ffefe3)}
+.countries {
+  --paper:radial-gradient(ellipse at 6% 72%,#f4dfbbad,transparent 58%);
+}
+#popular {
+  --paper:radial-gradient(ellipse at 100% 15%,#bddafa,transparent 63%),
+    linear-gradient(143deg,#f4f9ff 6%,#dcecff 53%,#f7eddf);
+}
+.why {
+  --paper:linear-gradient(104deg,#fffbf1,#f3e2c9);
+}
+.why::after {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  right:calc((100% - 100vw)/2);top:calc(-1 * var(--section-gap));
+  width:min(84vw,60rem);aspect-ratio:3;
+  background:url(rooftops.webp) center/cover no-repeat;
+  mask-image:linear-gradient(transparent,#000 17% 65%,transparent),linear-gradient(90deg,transparent,#000 36%);
+  mask-composite:intersect;
+}
 #us {
-  --paper:radial-gradient(ellipse at 80% 95%,#ffe4c8,transparent 47%),
-    linear-gradient(110deg,#f8fbfe 10%,#e4f2ff 68%,#d6eaff);
+  --paper:radial-gradient(ellipse at 82% 75%,#f0dbbc,transparent 45%),
+    linear-gradient(114deg,#fafcff 5%,#e7f2ff 60%,#c4dcf9);
 }
 #us .photo img {object-position:50% 45%}
-#residence {--paper:linear-gradient(110deg,#def5f4,#ecf4ff)}
-#apec {--paper:linear-gradient(130deg,#f7fcfd,#e9f2fa)}
-#directions {--paper:linear-gradient(120deg,#ddf4f1,#e6f1fe)}
-#about {--paper:linear-gradient(110deg,#f3f8fc,#edf4fa)}
-#team {--paper:linear-gradient(135deg,#ffefde,#fff9f3 60%,#fff0e3)}
-#reviews {--paper:linear-gradient(125deg,#dff1fa,#deeff5)}
-#requisites {background:#eff7fb}
+#residence {--paper:linear-gradient(112deg,#d1e6ff,#f2f8ff 65%,#f6ebd9)}
+#apec {
+  --paper:linear-gradient(90deg,#fffaf4a6,#fff8efc7 18%,#fffaf033 43%,transparent 75%),
+    url(mist.webp) center / cover no-repeat;
+}
+#directions {--paper:linear-gradient(120deg,#d2e7ff,#eef6ff)}
+#about {--paper:radial-gradient(ellipse at 8% 52%,#fffdf8 5%,#f4e6d0 72%,transparent)}
+#team {--paper:linear-gradient(125deg,#e8f3ff,#cedff4 85%)}
+
+#reviews::before {
+  right:auto;bottom:calc(-1 * var(--section-gap));top:auto;
+  height:90%;aspect-ratio:1.5;
+  background:url(riviera.webp) center / cover no-repeat;
+  mask-image:linear-gradient(transparent,#000 28%,#000 80%,transparent),
+    linear-gradient(90deg,#000 56%,transparent);
+  mask-composite:intersect;
+}
+#reviews .all {background:#fffaf0b8}
+#requisites {background:#fffffff0;border-color:#fff}
+#consult {box-shadow:0 .55rem 1.5rem #163d6b1c}
+@media(max-width:990px){
+  main {--sky-end:47rem}
+  #reviews::before {
+    left:auto;right:calc((100% - 100vw)/2);bottom:auto;top:calc(-1 * var(--section-gap));
+    height:19rem;transform:scaleX(-1);
+    background:linear-gradient(#fff9ef94 0 62%,transparent 80%),url(riviera.webp) center/cover;
+    mask-image:linear-gradient(transparent,#000 27%,#000 85%,transparent),
+      linear-gradient(90deg,#000 42%,transparent 90%);
+  }
+}
+@media(max-width:720px){
+  main {--sky-end:63rem}
+  .why::after {width:95vw;opacity:.75}
+  #us {--paper:linear-gradient(#deedff,#f7e9d5 39%,#f5f9ff)}
+  #apec {--paper:linear-gradient(#faebd6,#e4efff)}
+  #apec::after {
+    content:"";position:absolute;pointer-events:none;z-index:-1;
+    inset:calc(-1 * var(--section-gap)) calc((100% - 100vw)/2) auto;
+    height:56%;
+    background:linear-gradient(#fff9ee59,#fffcf4a8 22%,#fff9f000 48%),url(mist.webp) left top / cover;
+    mask-image:linear-gradient(transparent,#000 16% 68%,transparent);
+  }
+  #reviews::before {height:21rem}
+}
+@media(max-width:440px){
+  #reviews::before {
+    height:22rem;
+    background:linear-gradient(#fff9efbd 0 67%,transparent 79%),url(riviera.webp) center/cover;
+  }
+}
 .visa,.visa .body,.features article,.destination,.apec-layout ul:not(.checks),.managers article,.director,.track article {background:#fff}
 .director img {width:5rem;object-position:50% 37%}
 .managers article {text-align:center}
@@ -3048,14 +3124,14 @@ main>.wrap {isolation:isolate}
   .managers article p,.managers article small {font-size:.82rem}
   .review-controls .previous {left:-.95rem}
   .track article {padding-inline:1.28rem}
-  #us {--paper:linear-gradient(#e2f1ff,#fff0df 39%,#f8fbfe 65%)}
+
 }
 /* Маршрут показан только в популярных направлениях. */
 #popular::after {
   content:"";position:absolute;pointer-events:none;z-index:-1;
   width:min(52vw,48rem);aspect-ratio:2;right:calc((100% - 100vw)/2);
   top:calc(var(--section-gap)*-.5);opacity:.54;
-  background:url(flight.svg) right top / contain no-repeat;
+  filter:hue-rotate(29deg);background:url(flight.svg) right top / contain no-repeat;
   mask-image:linear-gradient(to right,transparent,#000 28%);
 }
 @media(max-width:720px){
@@ -3079,7 +3155,7 @@ main>.wrap {isolation:isolate}
   }
   #residence::after {
     width:min(70vw,42rem);height:95%;top:0;left:0;
-    background:radial-gradient(ellipse,#85e5d36b,transparent 70%);
+    background:radial-gradient(ellipse,#8abcf76b,transparent 70%);
     animation:lagoon 19s ease-in-out infinite alternate;
   }
   @keyframes lagoon {
@@ -3089,7 +3165,7 @@ main>.wrap {isolation:isolate}
   #directions::after {
     right:calc((100% - 100vw)/2);top:calc(var(--section-gap)*-.5);
     width:min(65vw,35rem);height:min(100%,17rem);
-    background:repeating-radial-gradient(ellipse at 100% 0,transparent 0 24px,#5ca9c94d 25px,transparent 26px 32px);
+    background:repeating-radial-gradient(ellipse at 100% 0,transparent 0 24px,#497db34d 25px,transparent 26px 32px);
     mask-image:radial-gradient(ellipse at 100% 0,#000,transparent 70%);
     transform-origin:top right;
     animation:ripples 12s ease-in-out infinite alternate;
@@ -3097,7 +3173,7 @@ main>.wrap {isolation:isolate}
   @keyframes ripples {to {transform:scale(.8,.9)}}
   #team::after {
     inset:0 0 0 38%;
-    background:radial-gradient(ellipse at 60% 50%,#ffc68785,transparent 65%);
+    background:radial-gradient(ellipse at 60% 50%,#ffedd1ab,transparent 65%);
     animation:warmth 8s ease-in-out infinite alternate;
   }
   @keyframes warmth {to {opacity:.12}}
@@ -3105,7 +3181,7 @@ main>.wrap {isolation:isolate}
     left:calc((100% - 100vw)/2);bottom:0;
     width:min(60vw,38rem);height:min(100%,15rem);
     background:radial-gradient(ellipse at 38% 50%,#fff9,transparent 56%),
-      radial-gradient(ellipse at 62% 55%,#99dedc9c,transparent 50%);
+      radial-gradient(ellipse at 62% 55%,#a1c6eb47,transparent 50%);
     animation:seafoam 15s ease-in-out infinite alternate;
   }
   @keyframes seafoam {to {transform:translate(30%,-8%) scaleY(.75)}}
@@ -3137,7 +3213,7 @@ main>.wrap {isolation:isolate}
     top:2.1rem;height:clamp(220px,60vw,300px);
     mask-image:linear-gradient(transparent,#000 29% 81%,transparent 100%);
   }
-  .hero {background:linear-gradient(#eaf6ff,#e1f5f9 35%,#f6f9fd)}
+  .hero {background:linear-gradient(#eaf6ff,#daebff 35%,var(--sky))}
 }
 @media(min-width:448px) and (max-width:720px){
   .hero::before {background-position:center, calc(50% + 20vw - 52px) center;top:1rem}
