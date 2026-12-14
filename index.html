@@ -10,8 +10,8 @@
     />
     <link rel="icon" href="logo.svg" />
     <link rel="preload" href="beach.webp" as="image" />
-    <link rel="stylesheet" href="style.css?v=12" />
-    <script src="app.js?v=10" defer></script>
+    <link rel="stylesheet" href="style.css?v=13" />
+    <script src="app.js?v=13" defer></script>
   </head>
   <body id="top">
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -945,9 +945,18 @@
 <a class="tg" href="https://t.me/hotvisa_team" aria-label="Написать в Telegram" title="Написать в Telegram"><svg class="icon telegram" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-telegram" /></svg></a>
 <a class="whatsapp" href="https://wa.me/79251171777" aria-label="WhatsApp" title="WhatsApp"><svg class="icon wa" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa" /></svg></a>
 <a class="insta" href="https://www.instagram.com/hotvisa_ru/" aria-label="Instagram" title="Instagram"><svg class="icon insta" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-insta" /></svg></a>
+<a class="channel" href="https://t.me/hotvisa_ru" aria-label="Канал в Telegram" title="Канал в Telegram">
+  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M9 8H5a4 4 0 0 0 0 8h4l10 4V4L9 8Zm0 0v8m-5 0 2 5h3.5l-2-5M22 10v4"/>
+  </svg>
+</a>
+<a class="privacy" href="https://hot-visa.ru/privacy" aria-label="Политика конфиденциальности" title="Политика конфиденциальности">
+  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M12 2 3.5 5.5V11c0 5 3.8 8.6 8.5 11 4.7-2.4 8.5-6 8.5-11V5.5L12 2Z"/>
+    <path d="m8.5 11.5 2.5 2.6 4.8-5"/>
+  </svg>
+</a>
 </div>
-          <a href="https://t.me/hotvisa_ru">Канал в Telegram ↗</a>
-          <a href="https://hot-visa.ru/privacy">Политика конфиденциальности</a>
         </div>
         <div class="visa-links"><b>Визы</b><a href="https://hot-visa.ru/visas">Все страны</a>
 <a href="https://hot-visa.ru/visas#rec791348312">Страны Европы</a>
@@ -991,6 +1000,14 @@
       <h2 id="title"></h2>
       <p></p>
       <div class="actions"><a class="cta"></a><a class="more"></a></div>
+    </dialog>
+    <dialog id="review-dialog" aria-labelledby="review-title">
+      <button class="dismiss" aria-label="Закрыть отзыв" type="button" autofocus>
+        <svg class="icon close" aria-hidden="true"><use href="#i-close" /></svg>
+      </button>
+      <h2 id="review-title"></h2>
+      <p></p>
+      <div class="review-author"></div>
     </dialog>
   </body>
 </html>

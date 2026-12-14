@@ -79,7 +79,7 @@
 }
 :root {
   font-size: clamp(14px, 1.381215vw, 20px);
-  --accent: #1557a2;
+  --accent: #f00022;
   --ink: #080e1d;
   --bg: #f6f7fd;
   --line: #e0e2eb;
@@ -308,7 +308,7 @@ nav details a {
   width: max-content;
   max-width: 100%;
   gap: 0.78rem;
-  background: linear-gradient(108deg, #1765bc, #104990);
+  background: linear-gradient(110deg, #ef0025, #fb0022 60%, #e40020);
   padding: 0 1.5rem;
   height: 2.08rem;
   position: relative;
@@ -1556,12 +1556,12 @@ html:has(dialog[open]) {
     color: var(--accent);
   }
   nav details a:hover {
-    background: #e7f2ff;
+    background: #fff1f4;
   }
   .cta:hover,
   .tel:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0.38rem 0.83rem #144d9938;
+    box-shadow: 0 0.38rem 0.83rem #ec022531;
   }
   .cta:hover:after {
     animation: gleam 0.75s ease;
@@ -2623,10 +2623,44 @@ footer {
   margin-block: 0.35rem 0.55rem;
 }
 .track article {
-  padding-block: 1.16rem;
+  padding: .85rem 1rem;
+  box-shadow: 0 0 0 1px #1634541c, var(--shadow);
 }
-.track p {
-  margin-block: 0.78rem 1.08rem;
+.track p {margin-block:.5rem .15rem}
+.track .review-preview {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:4;
+  overflow:hidden;
+  line-height:1.32;
+  min-height:5.28em;
+}
+.read-review {
+  color:#cc0023;
+  font-weight:650;
+  min-height:1.65rem;
+  margin:0 0 .42rem;
+  width:fit-content;
+}
+.read-review:hover {text-decoration:underline;text-underline-offset:.15em}
+.track article div,.review-author div {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:.08rem .28rem;
+  font-size:.75rem;
+  color:#506279;
+}
+.track article div b,.review-author b {color:var(--ink);font-size:.84rem}
+.track article div br,.review-author br {display:none}
+.track article div img,.review-author img {width:3.65rem;grid-column:2;grid-row:1 / 3}
+.review-author {margin:0 1.35rem 1.35rem}
+#review-dialog p {font-size:1rem;line-height:1.48}
+#review-dialog h2 {font-size:1.28rem;margin-right:3.1rem}
+#reviews .slider {margin-top:.25rem}
+@media(max-width:720px){
+  .track article {font-size:.91rem}
+  .read-review {min-height:2rem}
 }
 #reviews > div > p {
   line-height: 1.35;
@@ -2885,7 +2919,7 @@ form h2 {
 }
 
 /* Палитра побережья и навигация */
-:root { --ink:#0b2341; --accent:#1557a2; --bg:#f2f7fb; --shadow:0 .3rem 1rem #0b345110; }
+:root { --ink:#0b2341; --accent:#e80a30; --bg:#f2f7fb; --shadow:0 .3rem 1rem #0b345110; }
 header { background:#fffffffa; }
 header .wrap { justify-content:space-between; gap:.6rem; }
 header nav { gap:1rem; font-size:.81rem; white-space:nowrap; }
@@ -2906,7 +2940,7 @@ nav details a { font-weight:600; line-height:1.18; }
   nav details div { max-height:calc(100dvh - 5rem); overflow:auto; }
   .visas-menu[open] div { display:grid; grid-template-columns:1fr 1fr; width:31rem; left:-6rem; }
   .visas-menu a:nth-child(-n+4){background:#eaf5fd; color:#16476e}
-  .visas-menu a:hover { background:#e7f2ff; }
+  .visas-menu a:hover { background:#fff0ef; }
 }
 @media(max-width:990px){
   header .networks { margin-left:auto; }
@@ -2941,7 +2975,11 @@ footer .networks {margin:.8rem 0}
 footer b {margin-bottom:.7rem;color:#f4dbb8}
 footer a:not(.logo),footer p {color:#e0ebf4;margin:.34rem 0;line-height:1.32;font-size:.79rem}
 footer a:not(.logo):hover {color:#f4dbb8}
-footer .identity>a:last-child {font-size:.71rem}
+footer .networks {flex-wrap:wrap;gap:.42rem}
+footer .networks .channel {background:#1876b5}
+footer .networks .privacy {background:#ffffff1a;box-shadow:inset 0 0 0 1px #ffffff5c}
+footer .networks .icon {width:1.1rem;height:1.1rem}
+footer .networks a:focus-visible {outline-color:#fff}
 /* Сохраняем компоновку исходной главной. Все декорации находятся под контентом. */
 :root {--ink:#0c2542; --bg:#f5f9fc;--shadow:0 .2rem .8rem #203d5b15}
 main {overflow:clip}
@@ -3019,8 +3057,8 @@ main {
 .hero {background:linear-gradient(#e3f2ff,#e6f5ff 60%,var(--sky))}
 .hero .check {color:var(--accent)}
 .hero .stats, .hero aside {background:#fffffff0}
-.cta {box-shadow:0 5px 14px #124b9026}
-aside li:before {background:#eaf3ff}
+.cta {box-shadow:0 5px 14px #d2002021}
+aside li:before {background:#fff7f8}
 .pills a,.score {background:#fff}
 footer {background:linear-gradient(125deg,#102f55,#092445 72%)}
 main>.wrap {isolation:isolate}
@@ -3067,13 +3105,20 @@ main>.wrap {isolation:isolate}
 
 #reviews::before {
   right:auto;bottom:calc(-1 * var(--section-gap));top:auto;
-  height:90%;aspect-ratio:1.5;
+  height:84%;aspect-ratio:1.5;
   background:url(riviera.webp) center / cover no-repeat;
   mask-image:linear-gradient(transparent,#000 28%,#000 80%,transparent),
     linear-gradient(90deg,#000 56%,transparent);
   mask-composite:intersect;
 }
 #reviews .all {background:#fffaf0b8}
+@media(min-width:991px){
+  #reviews::before {
+    left:auto;right:66%;transform:scaleX(-1);
+    mask-image:linear-gradient(transparent 10%,#000 67% 81%,transparent),
+      linear-gradient(90deg,transparent,#000 14% 56%,transparent);
+  }
+}
 #requisites {background:#fffffff0;border-color:#fff}
 #consult {box-shadow:0 .55rem 1.5rem #163d6b1c}
 @media(max-width:990px){
@@ -3115,7 +3160,6 @@ main>.wrap {isolation:isolate}
 .track article:nth-child(n+4){display:none}
 .track h3 {display:flex;justify-content:space-between;align-items:center}
 .track h3 img {width:1.36rem;height:1.36rem;object-fit:contain}
-.track article div img {width:4rem;position:absolute;bottom:.5rem;right:0}
 .review-controls .previous {position:absolute;top:46%;left:-1rem;transform:translateY(-50%);display:grid;place-items:center;border-radius:50%;width:1.88rem;height:1.88rem;background:#fff;box-shadow:var(--shadow)}
 .review-controls .previous .icon {transform:rotate(180deg)}
 .review-controls .dots button {padding:.45rem .32rem}

@@ -150,6 +150,36 @@ $$("[data-country]").forEach((button) => {
   };
 });
 const reviews = $$(".track article");
+const reviewDialog = $("#review-dialog");
+reviewDialog.querySelector(".dismiss").onclick = () => reviewDialog.close();
+reviewDialog.addEventListener("click", (event) => {
+  if (event.target !== reviewDialog) return;
+  const r = reviewDialog.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)
+    reviewDialog.close();
+});
+
+reviews.forEach((article) => {
+  const text = article.querySelector("p");
+  const author = article.querySelector("div");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "read-review";
+  button.textContent = "Читать полностью";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.setAttribute("aria-label", "Читать полностью — " + author.querySelector("b").textContent);
+  button.onclick = () => {
+    $("#review-title").textContent = article.querySelector("h3").textContent;
+    reviewDialog.querySelector("p").textContent = text.textContent;
+    const byline = author.cloneNode(true);
+    byline.querySelector("img").loading = "eager";
+    reviewDialog.querySelector(".review-author").replaceChildren(byline);
+    reviewDialog.showModal();
+    reviewDialog.scrollTop = 0;
+  };
+  text.after(button);
+  text.classList.add("review-preview");
+});
 const dots = $$(".dots button");
 const track = $(".track");
 let current = 0;
