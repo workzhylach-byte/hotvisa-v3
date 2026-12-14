@@ -179,8 +179,8 @@ img {
   display: none !important;
 }
 .wrap {
-  width: 92.5%;
-  max-width: 67rem;
+  width: 94.5%;
+  max-width: 71rem;
   margin: auto;
 }
 .wrap > section {
@@ -235,8 +235,6 @@ summary,
 }
 header .wrap {
   height: 2.82rem;
-  width: 93%;
-  max-width: 67.4rem;
   gap: 2.8rem;
   font-weight: 700;
   font-size: 0.88rem;
@@ -506,13 +504,14 @@ aside h3 {
   background: #969aaa;
 }
 .ratings h2 {
-  font-size: 1.95rem;
-  margin-bottom: 0.26rem;
-  line-height: 1;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  text-wrap: balance;
 }
 .ratings p {
   max-width: 18rem;
-  font-size: 1.06rem;
+  font-size: 0.96rem;
+  line-height: 1.25;
 }
 .rating {
   display: flex;
@@ -531,10 +530,12 @@ aside h3 {
 }
 .rating b {
   width: 100%;
-  font-size: 1.86rem;
+  font-size: 1.55rem;
+  font-weight: 600;
 }
 .rating strong {
-  font-size: 2.05rem;
+  font-size: 1.78rem;
+  font-weight: 700;
   gap: 0.74rem;
 }
 .ya,
@@ -1266,9 +1267,60 @@ aside h3 {
 .dots [aria-pressed="true"]:before {
   background: var(--red);
 }
+#requisites {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 0.9rem 1.6rem;
+  padding: 1.5rem 2rem;
+  margin-bottom: var(--section-gap);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: #f9faff;
+  box-shadow: var(--shadow);
+  line-height: 1.35;
+}
+#requisites h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+#requisites .icon {
+  color: var(--red);
+  flex: none;
+}
+#requisites dl {
+  display: grid;
+  align-content: center;
+  gap: 0.55rem;
+  margin: 0;
+}
+#requisites dl + dl {
+  grid-area: 1 / 2 / 3;
+  border-left: 1px solid #c8cddc;
+  padding-left: 2rem;
+}
+#requisites dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.12rem 0.5rem;
+}
+#requisites dt {
+  color: #495167;
+}
+#requisites dt::after {
+  content: ":";
+}
+#requisites dd {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 #consult {
-  width: 95%;
-  max-width: 68.8rem;
+  width: 96%;
+  max-width: 72rem;
   margin: auto;
   background: #21384d url("prague.webp?v=2") center 49% / cover no-repeat;
   padding: 0.88rem 1.08rem;
@@ -1833,6 +1885,14 @@ button:active {
     display: flex;
     width: max-content;
   }
+  #requisites {
+    padding: 1.25rem;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+  }
+  #requisites dl + dl {
+    padding-left: 1rem;
+  }
   #consult {
     background-position: 60%;
     padding: 1rem;
@@ -1858,7 +1918,7 @@ button:active {
   }
   .wrap,
   header .wrap {
-    width: 91.5%;
+    width: 93%;
   }
   header .wrap {
     gap: 0.5rem;
@@ -2167,6 +2227,23 @@ button:active {
   }
   .dots {
     margin-top: 0;
+  }
+  #requisites {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  #requisites h2 {
+    font-size: clamp(1.1rem, 5.6vw, 1.52rem);
+    gap: 0.35rem;
+  }
+  #requisites dl + dl {
+    grid-area: auto;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 1rem 0 0;
+  }
+  #requisites .account dd {
+    width: 100%;
   }
   #consult {
     padding: 4.6rem 0.62rem 0.7rem;
